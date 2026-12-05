@@ -1,0 +1,58 @@
+name: Browser extension release
+
+# Builds the Action Network Worldwide browser extension and attaches its zip to a GitHub Release.
+# Triggered by pushing a tag like `extension-v0.2.0`, which must match the manifest's version.
+# Its own tag namespace, so it never collides with the desktop-app mirror. The unit tests and the
+# real-browser tests run first; a red test publishes nothing.
+on:
+  push:
+    tags:
+      - "extension-v*"
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    working-directory: extensions/anw-extension
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The tag matches the manifest
+        run: |
+          want="${GITHUB_REF_NAME#extension-v}"
+          have="$(node -p "require('./manifest.json').version")"
+          if [ "$want" != "$have" ]; then
+            echo "Tag says $want, manifest.json says $have." >&2
+            exit 1
+          fi
+
+      - name: Install the test tools
+        run: |
+          corepack enable
+          yarn install --immutable
+          yarn playwright install --with-deps chromium
+
+      - name: Unit tests
+        run: yarn test
+
+      - name: Browser tests
+        run: yarn test:browser
+
+      - name: Build zip
+        run: ./build.sh
+
+      - name: Attach to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: extensions/anw-extension/dist/anw-extension-v*.zip
+          fail_on_unmatched_files: true

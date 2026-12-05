@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Action Network Worldwide",
+  "version": "0.2.0",
+  "description": "Work on a funder's application form beside your proposal, step by step, and send pages to curation.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "storage", "sidePanel", "contextMenus", "notifications"],
+  "host_permissions": ["https://api.actionnetwork.world/*"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "Action Network Worldwide",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://actionnetwork.world/a/connect/extension*"],
+      "js": ["connect-relay.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "commands": {
+    "send-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+A",
+        "mac": "Command+Shift+A"
+      },
+      "description": "Send the current selection to curation"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Foundation — Apply</title>
+    <style>
+      .step { display: none }
+      .step.on { display: block }
+      .radio { display: inline-block; padding: 4px 8px; border: 1px solid #999; cursor: pointer }
+      .radio[aria-checked="true"] { background: #def }
+      .editor { min-height: 60px; border: 1px solid #999 }
+      iframe { width: 100%; height: 90px }
+      .native-behind { position: absolute; left: -9999px }
+    </style>
+  </head>
+  <body>
+    <!-- A made-up funder form for tests: two steps, the way such portals tend to build them. -->
+    <p id="counter">Step 1 of 2</p>
+    <form id="apply" onsubmit="return false">
+      <section class="step on" id="step-1">
+        <h2>Your organisation</h2>
+        <div class="form-group">
+          <label for="org_name">Organisation name *</label>
+          <input id="org_name" name="org_name" required maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <select id="country" name="country" required>
+            <option value="">Please select</option>
+            <option value="ke">Kenya</option>
+            <option value="gh">Ghana</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <span id="type-l">Organisation type</span>
+          <div role="radiogroup" aria-labelledby="type-l" id="type">
+            <span class="radio" role="radio" aria-checked="false" tabindex="0">NGO</span>
+            <span class="radio" role="radio" aria-checked="false" tabindex="0">Social enterprise</span>
+          </div>
+        </div>
+        <button type="button" id="next" disabled>Next</button>
+      </section>
+
+      <section class="step" id="step-2">
+        <h2>The project</h2>
+        <div class="form-group">
+          <span id="summary-l">Project summary</span>
+          <div class="editor" contenteditable="true" aria-labelledby="summary-l" id="summary"></div>
+          <small>Up to 200 words.</small>
+        </div>
+        <div class="form-group">
+          <label for="plan">Work plan</label>
+          <textarea id="plan" class="native-behind"></textarea>
+          <iframe id="plan_ifr" title="Rich text area"></iframe>
+        </div>
+        <div class="form-group">
+          <label for="cv">CV of the project lead</label>
+          <input type="file" id="cv" />
+        </div>
+        <label><input type="checkbox" id="confirm" /> I confirm the information is correct</label>
+        <button type="button" id="back">Back</button>
+        <button type="submit" id="submit">Submit</button>
+      </section>
+    </form>
+
+    <script>
+      for (const r of document.querySelectorAll('[role="radio"]'))
+        r.addEventListener('click', () => {
+          for (const o of document.querySelectorAll('[role="radio"]')) o.setAttribute('aria-checked', String(o === r))
+          check()
+        })
+      const required = () => [document.getElementById('org_name'), document.getElementById('country')]
+      function check() {
+        document.getElementById('next').disabled = !required().every((f) => f.value.trim())
+      }
+      for (const f of required()) {
+        f.addEventListener('input', check)
+        f.addEventListener('change', check)
+      }
+      document.getElementById('next').addEventListener('click', () => {
+        document.getElementById('step-1').classList.remove('on')
+        document.getElementById('step-2').classList.add('on')
+        document.getElementById('counter').textContent = 'Step 2 of 2'
+      })
+      // A TinyMCE-like editor: an editable body in a same-origin frame, standing in for #plan.
+      const frame = document.getElementById('plan_ifr')
+      frame.srcdoc = '<!doctype html><body contenteditable="true" style="margin:4px"></body>'
+      window.submitted = false
+      document.getElementById('submit').addEventListener('click', () => {
+        window.submitted = true
+      })
+    </script>
+  </body>
+</html>

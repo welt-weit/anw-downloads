@@ -1,0 +1,23 @@
+{
+  "name": "anw-extension",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Tests for the Action Network Worldwide browser extension. Nothing here ships in the extension.",
+  "scripts": {
+    "test": "vitest run",
+    "test:browser": "playwright test --project=browser",
+    "build": "./build.sh",
+    "store:screenshots": "node store/screenshots.js",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "walkthrough": "node store/walkthrough.js",
+    "test:local": "playwright test --project=local"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "jsdom": "28.1.0",
+    "vitest": "4.1.10"
+  },
+  "packageManager": "yarn@4.12.0"
+}

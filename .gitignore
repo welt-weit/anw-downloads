@@ -1,5 +1,8 @@
 # Built extension packages — released as GitHub Release assets, not committed.
-extensions/anw-curator/dist/
+extensions/anw-extension/dist/
 
 # macOS
 .DS_Store
+
+# The extension's walkthrough pictures — made locally by `yarn walkthrough`, not committed.
+extensions/anw-extension/store/walkthrough/

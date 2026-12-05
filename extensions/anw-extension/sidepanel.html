@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Action Network Worldwide</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="icons/icon-48.png" alt="" width="24" height="24" />
+      <strong>Action Network Worldwide</strong>
+      <span class="env" id="env-badge" hidden>Local</span>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" hidden>
+      <button type="button" role="tab" data-tab="form" aria-controls="view-form" aria-selected="true">Funder’s form</button>
+      <button type="button" role="tab" data-tab="curate" aria-controls="view-curate" id="tab-curate" hidden>Curation</button>
+      <button type="button" role="tab" data-tab="settings" aria-controls="view-settings">Settings</button>
+    </nav>
+
+    <main>
+      <!-- Not connected -->
+      <section id="view-connect" hidden>
+        <h1>Work on a funder’s form beside your proposal</h1>
+        <p>Open the funder’s application form in this browser, where you are signed in. The extension reads the questions of the step you see into your proposal, and puts your finished answers back into the form, one step at a time.</p>
+        <p>First connect it to your account. It only gets access to your proposals.</p>
+        <button type="button" class="primary" id="connect">Connect to my account</button>
+        <p class="muted" id="connect-status" role="status"></p>
+        <!-- Chosen before connecting: a connection belongs to one platform, so switching means connecting again. -->
+        <details>
+          <summary>For developers</summary>
+          <label class="check"><input type="radio" name="env" value="production" /> Action Network Worldwide</label>
+          <label class="check"><input type="radio" name="env" value="local" /> A local copy (localhost)</label>
+        </details>
+      </section>
+
+      <!-- Funder's form -->
+      <section id="view-form" role="tabpanel" hidden>
+        <label class="field">
+          <span>Proposal</span>
+          <select id="proposal"></select>
+        </label>
+        <p class="muted" id="proposal-meta"></p>
+        <p class="error" id="form-error" role="alert"></p>
+
+        <div class="card">
+          <h2>1 · Read this step</h2>
+          <p class="muted">Open the step of the funder’s form you want to bring in, then read it. Nothing you typed there is sent.</p>
+          <button type="button" class="primary" id="read">Read this step</button>
+          <div id="read-result"></div>
+        </div>
+
+        <div class="card">
+          <h2>2 · Fill in answers</h2>
+          <p class="muted">Puts your proposal’s answers into the fields on this step. It never clicks Next, Save or Submit.</p>
+          <label class="check"><input type="checkbox" id="include-not-done" /> Also fill in answers not marked done yet</label>
+          <label class="check"><input type="checkbox" id="replace" /> Replace what is already typed in the form</label>
+          <button type="button" id="fill">Fill in answers on this step</button>
+          <div id="fill-result"></div>
+        </div>
+
+        <div class="card next">
+          <h2>3 · Next step</h2>
+          <p class="muted">Check this step in the funder’s form and click its own <b>Next</b> or <b>Save</b> button yourself. Then come back here and read the next step.</p>
+          <button type="button" class="link" id="last-step">That was the last step</button>
+        </div>
+
+        <p><a href="#" id="open-proposal" target="_blank" rel="noopener">Open the proposal</a></p>
+      </section>
+
+      <!-- Curation -->
+      <section id="view-curate" role="tabpanel" hidden>
+        <h1>Send to curation</h1>
+        <p class="muted">Selected text from the page you are on, and its address.</p>
+        <button type="button" id="use-selection">Use the selection on this page</button>
+        <label class="field"><span>Text</span><textarea id="curate-text" rows="8"></textarea></label>
+        <label class="field"><span>Note (optional)</span><input id="curate-note" type="text" /></label>
+        <p class="muted" id="curate-url"></p>
+        <button type="button" class="primary" id="curate-send">Send</button>
+        <p id="curate-status" role="status"></p>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" role="tabpanel" hidden>
+        <h1>Connection</h1>
+        <p id="settings-connection"></p>
+        <button type="button" id="disconnect">Disconnect this browser</button>
+        <p class="muted" id="settings-end"></p>
+        <p class="muted" id="version"></p>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

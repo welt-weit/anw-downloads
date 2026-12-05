@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Example Foundation — every kind of field</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 24px }
+      .row { margin-bottom: 14px }
+      label, legend { font-weight: 600; display: block }
+      fieldset { border: 0; padding: 0; margin: 0 0 14px }
+      fieldset label { font-weight: 400; display: inline }
+    </style>
+  </head>
+  <body>
+    <!-- Every kind of control a funder's form uses, on one page. Made-up data only. -->
+    <form id="apply" onsubmit="return false">
+      <h2>About the application</h2>
+      <div class="row"><label for="name">Organisation name</label><input id="name" name="name" maxlength="80" required /></div>
+      <div class="row">
+        <label for="country">Country</label>
+        <select id="country" name="country">
+          <option value="">Please select</option>
+          <option value="ke">Kenya</option>
+          <option value="gh">Ghana</option>
+          <option value="ug">Uganda</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="languages">Working languages</label>
+        <select id="languages" name="languages" multiple>
+          <option value="en">English</option>
+          <option value="fr">French</option>
+          <option value="sw">Swahili</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Legal form</legend>
+        <input type="radio" id="lf-ngo" name="legal" value="ngo" /><label for="lf-ngo">NGO</label>
+        <input type="radio" id="lf-fdn" name="legal" value="foundation" /><label for="lf-fdn">Foundation</label>
+        <input type="radio" id="lf-se" name="legal" value="se" /><label for="lf-se">Social enterprise</label>
+      </fieldset>
+      <fieldset>
+        <legend>Themes</legend>
+        <input type="checkbox" id="t-water" name="themes" value="water" /><label for="t-water">Water</label>
+        <input type="checkbox" id="t-health" name="themes" value="health" /><label for="t-health">Health</label>
+        <input type="checkbox" id="t-edu" name="themes" value="education" /><label for="t-edu">Education</label>
+      </fieldset>
+      <div class="row"><label for="summary">Project summary</label><textarea id="summary" name="summary" maxlength="1000"></textarea></div>
+      <div class="row"><label for="start">Start date</label><input type="date" id="start" name="start" /></div>
+      <div class="row"><label for="amount">Requested amount (EUR)</label><input type="number" id="amount" name="amount" /></div>
+      <div class="row"><label for="email">Contact email</label><input type="email" id="email" name="email" /></div>
+      <div class="row"><label for="web">Website</label><input type="url" id="web" name="web" /></div>
+      <div class="row"><label for="phone">Phone</label><input type="tel" id="phone" name="phone" /></div>
+      <div class="row"><label for="budget">Budget (PDF)</label><input type="file" id="budget" name="budget" accept=".pdf" /></div>
+      <div class="row"><label for="docs">Supporting documents</label><input type="file" id="docs" name="docs" multiple /></div>
+      <div class="row"><input type="checkbox" id="confirm" name="confirm" /><label for="confirm">I confirm the information is correct</label></div>
+      <button type="submit" id="submit">Submit</button>
+    </form>
+  </body>
+</html>

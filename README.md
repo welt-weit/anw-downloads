@@ -1,31 +1,29 @@
 # anw-downloads
 
-Public release artifacts for the ANW **desktop** and **mobile** apps, plus the source for the **ANW Curator** browser extension.
+Public release artifacts for the ANW **desktop** and **mobile** apps, plus the source for the **Action Network Worldwide browser extension**.
 
 This repo serves three purposes:
 
 1. **Desktop installer mirror.** It hosts signed installer binaries on a public URL so the in-app auto-updater (which runs without GitHub authentication on end-user machines) can fetch them. The desktop app's *source* stays private in [`welt-weit/anw-desktop`](https://github.com/welt-weit/anw-desktop) — only its build artifacts are mirrored here.
 2. **Mobile beta mirror.** The NGOstack mobile app's signed **Android APK** is mirrored here for sideload download (tagged `mobile-v*` / rolling `mobile-latest`) — see [Mobile (beta)](#mobile-beta). Source stays private in [`welt-weit/anw-mobile`](https://github.com/welt-weit/anw-mobile); iOS betas go through TestFlight, not this repo.
-3. **Curator extension source + distribution.** The ANW Curator browser extension lives in [`extensions/anw-curator/`](extensions/anw-curator/) and is distributed as a `.zip` from this repo's GitHub Releases. Its source is public on purpose: it's a small client-side JavaScript tool with no embedded secrets (the API token is the user's own, entered at runtime), so there's nothing to hide — and being JS, it's inspectable regardless of where it's hosted.
+3. **Browser extension source + distribution.** The Action Network Worldwide browser extension lives in [`extensions/anw-extension/`](extensions/anw-extension/) and is distributed as a `.zip` from this repo's GitHub Releases. Its source is public on purpose: it's client-side JavaScript with no embedded secrets (each member connects it to their own account at runtime), so there's nothing to hide — and being JS, it's inspectable regardless of where it's hosted. Until v0.2.0 it was the ANW Curator extension.
 
 ## Why a separate repo?
 
 The source code lives in [`welt-weit/anw-desktop`](https://github.com/welt-weit/anw-desktop), which is private. Tauri's updater plugin makes anonymous HTTP requests to `releases/latest/download/latest.json` from installed user machines — those requests can't authenticate, so a private repo returns 404 to them. By mirroring release artifacts to this public repo, the updater can fetch what it needs without exposing source.
 
-## ANW Curator browser extension
+## Browser extension
 
-A Manifest V3 extension for sending selected text + the current page to ANW for curation. Source lives in [`extensions/anw-curator/`](extensions/anw-curator/); packaged builds ship as `anw-curator-v*.zip` on the [Releases page](https://github.com/welt-weit/anw-downloads/releases) (tagged `curator-v*`, separate from the desktop app).
+A Manifest V3 extension for Chrome and Edge that works beside a member on a funder's application form, in a side panel: it reads the step of the form they see into their proposal and fills their answers back in, one step at a time, never pressing Next, Save or Submit. Curators also send pages to curation from it. Source lives in [`extensions/anw-extension/`](extensions/anw-extension/); packaged builds ship as `anw-extension-v*.zip` on the [Releases page](https://github.com/welt-weit/anw-downloads/releases). Releases are tagged `extension-v*` and built by `.github/workflows/extension-release.yml`, which runs the extension's unit and browser tests first.
 
 **Install (Chrome/Edge, load unpacked):**
 
-1. Download `anw-curator-v0.1.2.zip` from Releases and **unzip** it (Chrome loads a folder, not the zip).
-2. **Move the folder somewhere permanent** (e.g. `~/anw-curator/`) — *not* Downloads or a temp dir. Chrome reads it from that path on every launch, so moving or deleting it breaks the extension. (Cloned the repo? Just point at [`extensions/anw-curator/`](extensions/anw-curator/) directly.)
-3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, select the `anw-curator` folder.
-4. Click the toolbar icon → **Options** → paste your `anw_…` API token → **Save** → **Test token**.
+1. Download the latest `anw-extension-v*.zip` from Releases and **unzip** it (Chrome loads a folder, not the zip).
+2. **Move the folder somewhere permanent** (e.g. `~/Documents/anw-extension/`) — *not* Downloads or a temp dir. Chrome reads it from that path on every launch, so moving or deleting it breaks the extension. (Cloned the repo? Just point at [`extensions/anw-extension/`](extensions/anw-extension/) directly.)
+3. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, select the `anw-extension` folder.
+4. Click the toolbar icon → **Connect to my account** → allow access on the page that opens.
 
-Updating later: replace the folder's contents with the new version (or `git pull`), then hit **reload ↻** on `chrome://extensions`. Your saved token persists.
-
-Then use the toolbar button (review-before-send), the right-click **Send selection to ANW**, or `Ctrl/Cmd+Shift+A`. Full details in the [extension README](extensions/anw-curator/README.md).
+Updating later: replace the folder's contents with the new version (or `git pull`), then hit **reload ↻** on `chrome://extensions`. The connection persists. Full details, and how to run its tests, in the [extension README](extensions/anw-extension/README.md).
 
 ## Download links
 
@@ -129,7 +127,7 @@ Other:
 
 A GitHub Actions job in `welt-weit/anw-desktop` builds, signs (where applicable), and notarises (macOS) each release, then mirrors all artifacts here. See [`welt-weit/anw-desktop/docs/DEPLOYMENT.md`](https://github.com/welt-weit/anw-desktop/blob/main/docs/DEPLOYMENT.md) for the full release runbook.
 
-Manual edits to the **desktop** releases are unsupported — they'll get overwritten by the next mirror run for the same tag. (Curator extension releases use their own `curator-v*` tags and are not touched by the desktop mirror.)
+Manual edits to the **desktop** releases are unsupported — they'll get overwritten by the next mirror run for the same tag. (Browser extension releases use their own tags, `extension-v*`, and are not touched by the desktop mirror.)
 
 ## Verifying integrity
 
