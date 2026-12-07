@@ -50,11 +50,15 @@ jobs:
       - name: Browser tests
         run: yarn test:browser
 
+      - name: Browser tests on the store build
+        run: yarn test:browser:store
+
       - name: Build zip
         run: ./build.sh
 
       - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
+          # Both zips: the full build and the store build (-store, made by test:browser:store).
           files: extensions/anw-extension/dist/anw-extension-v*.zip
           fail_on_unmatched_files: true

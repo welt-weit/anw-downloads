@@ -39,7 +39,10 @@ export async function forgetConnection() {
 }
 
 export const canWorkOnForms = (conn) => !!conn?.scopes?.includes('applications:write')
-export const canCurate = (conn) => !!conn?.scopes?.some((s) => s.endsWith(':submit'))
+// The store build leaves curation out (one purpose per extension): its manifest drops the
+// `contextMenus` permission, so the API is missing and curation stays off whatever the token allows.
+export const curationBuilt = () => !!globalThis.chrome?.contextMenus
+export const canCurate = (conn) => curationBuilt() && !!conn?.scopes?.some((s) => s.endsWith(':submit'))
 
 export class ApiError extends Error {
   constructor(message, { status = 0, code = null } = {}) {

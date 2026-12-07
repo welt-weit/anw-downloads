@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url'
 import { chromium, expect, test } from '@playwright/test'
 import { API, FORM_URL, PROPOSAL, platform } from './platform.js'
 
-const EXT = fileURLToPath(new URL('../..', import.meta.url))
+// ANW_EXT_DIR runs the suite against an unpacked build instead of the source (`yarn test:browser:store`).
+const EXT = process.env.ANW_EXT_DIR || fileURLToPath(new URL('../..', import.meta.url))
 
 export const ready = (button) => expect(button).toBeEnabled({ timeout: 15_000 })
 

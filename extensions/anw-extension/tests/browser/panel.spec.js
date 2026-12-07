@@ -351,3 +351,23 @@ test('the organization\'s details: the rules place what they can, the platform n
   await page.close()
   await panel.close()
 })
+
+test('the Curation tab follows the build: shown to a curator in the full build, never in the store build', async () => {
+  await h.inExtension(() =>
+    chrome.storage.local.set({
+      anwEnv: 'production',
+      anwToken: 'anw_test_token',
+      anwScopes: ['applications:read', 'applications:write', 'opportunities:submit'],
+      anwExpiresAt: null,
+      anwName: 'Browser extension (Chrome)',
+    }),
+  )
+  const panel = await h.context.newPage()
+  await panel.goto(h.panelUrl())
+  await expect(panel.locator('#tabs')).toBeVisible()
+  const built = await panel.evaluate(() => chrome.runtime.getManifest().permissions.includes('contextMenus'))
+  expect(built).toBe(!process.env.ANW_EXT_DIR?.includes('/store/'))
+  if (built) await expect(panel.locator('#tab-curate')).toBeVisible()
+  else await expect(panel.locator('#tab-curate')).toBeHidden()
+  await panel.close()
+})

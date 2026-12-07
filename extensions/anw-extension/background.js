@@ -2,7 +2,7 @@
 //
 // Opens the side panel from the toolbar button, receives the connection from the platform's
 // connect page, and keeps the curation shortcuts (right-click a selection, Ctrl/Cmd+Shift+A).
-import { canCurate, getConnection, saveConnection, submitCuration, urls } from './api.js'
+import { canCurate, curationBuilt, getConnection, saveConnection, submitCuration, urls } from './api.js'
 
 const MENU_ID = 'anw-send-selection'
 const CONNECT_TTL_MS = 15 * 60 * 1000
@@ -14,6 +14,7 @@ chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() =>
 // fails with a duplicate id.
 let menuWork = Promise.resolve()
 function setupMenu() {
+  if (!curationBuilt()) return menuWork
   menuWork = menuWork
     .then(async () => {
       await chrome.contextMenus.removeAll()
@@ -100,12 +101,12 @@ async function curate(payload) {
   }
 }
 
-chrome.contextMenus.onClicked.addListener((info, tab) => {
+chrome.contextMenus?.onClicked.addListener((info, tab) => {
   if (info.menuItemId !== MENU_ID) return
   curate({ text: info.selectionText, sourceUrl: info.pageUrl || tab?.url, note: '' })
 })
 
-chrome.commands.onCommand.addListener(async (command) => {
+chrome.commands?.onCommand.addListener(async (command) => {
   if (command !== 'send-selection' || !canCurate(await getConnection())) return
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
   if (!tab?.id) return

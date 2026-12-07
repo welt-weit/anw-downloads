@@ -7,7 +7,9 @@
   "scripts": {
     "test": "vitest run",
     "test:browser": "playwright test --project=browser",
+    "test:browser:store": "./build.sh --store && rm -rf dist/store && unzip -q dist/anw-extension-v$(node -p \"require('./manifest.json').version\")-store.zip -d dist/store && ANW_EXT_DIR=$PWD/dist/store/anw-extension playwright test --project=browser",
     "build": "./build.sh",
+    "build:store": "./build.sh --store",
     "store:screenshots": "node store/screenshots.js",
     "test:visual": "playwright test --project=visual",
     "test:visual:update": "playwright test --project=visual --update-snapshots",

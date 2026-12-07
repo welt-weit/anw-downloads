@@ -2,7 +2,8 @@
 
 Everything the store forms ask for, ready to paste. Images: `yarn store:screenshots` writes them to
 `store/screenshots/` from the real extension (made-up data; never commit a screenshot of a real
-proposal). The zip to upload: `yarn build` → `dist/anw-extension-v<version>.zip`.
+proposal). The zip to upload: `yarn build:store` → `dist/anw-extension-v<version>-store.zip`, the build without curation
+(one purpose per store item). `yarn test:browser:store` builds it and runs the browser suite on it.
 
 ## Store listing
 
@@ -47,17 +48,15 @@ proposal). The zip to upload: `yarn build` → `dist/anw-extension-v<version>.zi
 | `activeTab` | Reads or fills the form in the tab the member is on, when they click a button in the panel. |
 | `scripting` | Injects the form reader into the funder's page, only on the member's click, to read the step's fields or fill in answers. |
 | `storage` | Keeps the connection to the member's account and the proposal they last chose for each website, on their device. |
-| `contextMenus` | For curators only: a right-click item to send selected text to Action Network Worldwide for curation. |
-| `notifications` | For curators only: says when sending a selection to curation failed. |
 | Host `https://api.actionnetwork.world/*` | The platform's API, where the member's proposals are read and written. |
 | Optional hosts `https://*/*`, `http://*/*` | Funders' forms are on any website. Access is requested for one site at a time, the first time the member reads a form there, never at install. |
 
 **Remote code:** No. All code ships in the package.
 
 **Data usage** (what to tick):
-- *Website content:* yes. On the member's click, the structure of the form step they see (labels, help text, choices, limits), and for curators the text they select.
+- *Website content:* yes. On the member's click, the structure of the form step they see (labels, help text, choices, limits).
 - *Authentication information:* yes. The access token that connects the extension to the member's account, kept on their device.
-- *Web history:* see "Open" below. For curators only, the address of a page they send to curation.
+- *Web history:* no. The store build has no curation, so no page address is sent.
 - Everything else (personally identifiable information, health, financial, communications, location, user activity): no.
 
 **Certifications** (all three apply):
@@ -77,6 +76,7 @@ proposal). The zip to upload: `yarn build` → `dist/anw-extension-v<version>.zi
 
 ## Before submitting
 
-- Publish the privacy policy with section 4.20.
-- Build the store version without curation (single purpose); curators keep the full build.
-- **Web history:** tick it for the curators' page address only if curation stays in the build.
+- Privacy policy section 4.20: published (checked 2026-12-07).
+- Upload the store build (`yarn build:store`), never the full one: it asks for no `contextMenus` or
+  `notifications` permission and has no curation, which this listing and its privacy answers assume.
+  Curators keep the full build from the GitHub release.
