@@ -18,7 +18,9 @@ defaults:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: that moved to 26.04, where Playwright 1.58 cannot install Chromium
+    # (it failed the extension-v0.2.0 run). Move it on together with a Playwright upgrade.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
