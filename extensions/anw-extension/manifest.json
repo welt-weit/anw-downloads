@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Action Network Worldwide",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Work on a funder's application form beside your proposal, step by step, and send pages to curation.",
   "minimum_chrome_version": "116",
   "permissions": ["activeTab", "scripting", "storage", "sidePanel", "contextMenus", "notifications"],

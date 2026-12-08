@@ -1,7 +1,7 @@
 {
   "name": "anw-extension",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Tests for the Action Network Worldwide browser extension. Nothing here ships in the extension.",
   "scripts": {

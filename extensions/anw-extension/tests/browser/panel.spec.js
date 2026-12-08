@@ -295,7 +295,7 @@ test('the connect page hands over a token only with the code the panel stored', 
         window.postMessage({ source: 'anw-connect-page', type: 'hello' }, location.origin)
       }),
   )
-  expect(ready.version).toBe('0.2.0')
+  expect(ready.version).toBe('0.2.1')
 
   const forged = await handOver('11111111-1111-4111-8111-111111111111')
   expect(forged.ok).toBe(false)
