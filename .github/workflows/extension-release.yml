@@ -62,3 +62,12 @@ jobs:
           # Both zips: the full build and the store build (-store, made by test:browser:store).
           files: extensions/anw-extension/dist/anw-extension-v*.zip
           fail_on_unmatched_files: true
+          # NEVER "Latest": the desktop app's updater and download links read
+          # releases/latest/download/, which only a desktop release has. Without this the
+          # extension takes the label and both answer 404 (2026-12-07 to 2026-12-13).
+          make_latest: "false"
+
+      - name: Check the desktop app's update address still works
+        run: |
+          curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o /dev/null \
+            "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/latest.json"
