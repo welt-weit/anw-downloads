@@ -57,7 +57,7 @@ jobs:
         run: ./build.sh
 
       - name: Attach to release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           # Both zips: the full build and the store build (-store, made by test:browser:store).
           files: extensions/anw-extension/dist/anw-extension-v*.zip
